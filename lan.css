@@ -1,0 +1,97 @@
+#layer .lan-shade{background:linear-gradient(90deg,#030714f5 0%,#040919da 23%,#04091d5e 43%,transparent 65%),linear-gradient(0deg,#030610ab,transparent 26%,transparent 78%,#0307147a)}
+.lan-entry{position:absolute;left:var(--space);top:53%;transform:translateY(-50%);width:clamp(335px,31vw,570px);max-width:88vw;max-height:81vh;padding:4px 12px 4px 7px;overflow:auto;scrollbar-width:thin;font-size:clamp(13px,1.82vh,19px)}
+.lan-entry .titleart{width:12em;display:block;margin-bottom:2.3em}
+.lan-entry h2{font-size:4.22em;margin:.12em 0 .38em;line-height:1}
+.lan-entry p{font-size:.91em;line-height:1.52;color:#bdcce2}
+.lan-entry b,.lan-entry .lan-guide b{color:white}
+.lan-download{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border:1px solid #5fe4ff77;border-radius:7px;padding:1em 1.14em;background:#0c2f45;color:var(--ice);margin-bottom:1.3em}
+.lan-download:hover,.lan-download:focus-visible{border-color:var(--ice);background:#114863}
+.lan-download .ico{width:1.14em;height:1.14em}
+.lan-entry .lan-guide{font-size:1.06em;margin:0 0 1.45em}
+.lan-secondary,.lan-tools,.lan-eyebrow,.lan-trim button,.lan-invite,.lan-invite span,.lan-invite button,.lan-achieve,.lan-actions button,.lan-foot button{display:flex;align-items:center;gap:.62em}
+.lan-secondary{background:#081224d9;border:1px solid #d3e3ff42;padding:.83em 1.36em;border-radius:9px;font-size:clamp(12px,1.75vh,18px)}
+.lan-eyebrow{font:700 1.09em Raj;color:var(--ice);letter-spacing:.15em}
+.lan-eyebrow span{width:.26em;height:.26em;border-radius:100%;background:currentColor;margin-inline:.22em}
+.lan-eyebrow .ico,.lan-secondary .ico,.lan-invite .ico,.lan-foot>button:first-child .ico,.lan-actions .ico,.lan-achieve .ico{width:1.25em;height:1.25em}
+.lan-form{display:grid;grid-template-columns:1.6fr 1fr;gap:1em;margin-bottom:1.32em}
+.lan-form label{font-size:.91em;display:grid;gap:.6em;min-width:0}
+.lan-form input,.lan-invite input{border:1px solid #abcfff40;background:#060f21d9;border-radius:7px;padding:.92em .99em;font-weight:700;font-size:1.11em;min-width:0;width:100%;user-select:text;caret-color:var(--ice)}
+.lan-form input:focus-visible,.lan-invite input:focus-visible{border-color:var(--ice);outline:none;background:#0b192e}
+.lan-form input::placeholder{color:#91a0b9;opacity:1;letter-spacing:0;font-weight:550}
+#lan-pin{letter-spacing:.19em;font-variant-numeric:tabular-nums;color:var(--ice)}
+.lan-trim,.lan-actions,.lan-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+.lan-trim button,.lan-tracks button,.lan-actions button,.lan-invite button{background:#132139a8;border:1px solid #adc1ec37;border-radius:7px;padding:.8em .65em;color:var(--fg)}
+.lan-trim button{font:700 1.19em Raj}
+.lan-trim button i{width:.91em;height:.66em;background:var(--swatch);border:1px solid #dadaff57;transform:skew(-16deg);border-radius:2px}
+.lan-trim button[aria-pressed=true],.lan-tracks button[aria-pressed=true]{border-color:var(--ice);background:#11466299;color:var(--ice);opacity:1}
+.lan-secondary:hover,.lan-trim button:not(:disabled):hover,.lan-tracks button:not(:disabled):hover,.lan-actions button:not(:disabled):hover,.lan-invite button:hover{border-color:#9debff;background:#193c59}
+.lan-entry #lan-model{min-height:3.1em;margin:.8em 0 1em}
+.lan-entry .primary{font-size:1.08em;height:3.44em;width:calc(100% - .65em);margin:auto}
+.lan-entry #lan-error{color:#ffd187;margin:.96em 0 0}
+.lan-entry #lan-error:empty{display:none}
+.lan-entry .lan-tip{margin:1.24em 0 0;padding-top:1.06em;border-top:1px solid #b5d3ff2e;color:#adbfd9}
+.dialog.lan-room{width:min(65em,94vw);padding:1.65em 2.12em;font-size:clamp(13px,1.83vh,19px)}
+.lan-room-head,.lan-cap,.lan-foot{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.lan-room-head h2{font-size:3.01em}
+.lan-tools .glyph{width:2.9em;height:2.9em}
+.lan-invite{padding:1.12em 0;gap:1.15em}
+.lan-invite span{font:700 1.07em Raj;letter-spacing:.1em}
+.lan-invite .ico{color:var(--ice)}
+.lan-invite strong{font:700 1.52em Raj;color:var(--ice);letter-spacing:.1em}
+.lan-invite input{flex:1;color:#b8cdea;font-size:.92em;padding:.83em .97em}
+.lan-invite button{font-size:.92em;padding:.83em 1.08em;background:#142c42}
+.lan-local{font-size:.87em;color:#ffd180;margin:0 0 .8em}
+.lan-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.22em;align-items:start;border-block:1px solid var(--hair);padding:1.19em 0}
+.lan-cap{margin-bottom:.64em}
+.lan-cap b{font:700 1.19em Raj;letter-spacing:.05em;text-transform:uppercase}
+.lan-cap span,.lan-map p,#lan-status,.lan-row small{font-size:.86em;color:var(--soft)}
+#lan-rtt{color:var(--ice)}
+.lan-row{display:grid;grid-template-columns:.52em 1fr 3.8em 5.5em;gap:.64em;align-items:center;font-size:.95em;height:2.34em}
+.lan-row i{width:.49em;height:1em;border-radius:2px;transform:skew(-11deg)}
+.lan-row strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.lan-row span,.lan-row b{font:700 1.1em Raj;color:#adbed9}
+.lan-row b{text-align:right;color:#ecf3ff}
+.lan-row .lan-ok{color:var(--ice)}
+.lan-achieve{background:#13233b94;border-radius:5px;padding:.64em .82em;margin:.66em 0 1.27em;font-size:.9em;color:#b6cce9}
+.lan-achieve .ico,.lan-achieve b{color:#ffc979}
+.lan-achieve b{margin-left:auto}
+.lan-tracks,.lan-actions{grid-template-columns:1fr 1fr}
+.lan-tracks button{flex-direction:column;align-items:flex-start;text-align:left;padding:.7em .98em;gap:.08em}
+.lan-tracks strong{font:700 1.21em Raj}
+.lan-tracks span{color:#c4d2e8;font-size:.84em;font-weight:600}
+.lan-tracks button:disabled{opacity:.72}
+#lan-status{margin:.92em 0;line-height:1.5}
+.lan-actions button{padding:.85em .34em;font-size:.92em}
+.lan-actions button:first-child{background:#123846;color:var(--ice)}
+.lan-map{align-self:center;text-align:center}
+#lan-route{border:1px solid #adceff25;background:#081121;border-radius:8px;overflow:hidden}
+#lan-route svg{padding:.5em;max-height:34vh}
+.lan-map p{margin:.9em 0 0;line-height:1.5}
+.lan-foot{padding-top:1.25em}
+.lan-foot>button:first-child{color:#b7c5da;font-size:.94em}
+.lan-foot>button:first-child:hover{color:#ff829d}
+.lan-foot .option{width:17em}
+@media(max-height:720px){
+  .lan-entry{top:54%;font-size:12px}.lan-entry .titleart{width:9.4em;margin-bottom:1.45em}
+  .lan-entry h2{font-size:3.35em}.lan-form{margin-bottom:.98em}
+  .lan-entry #lan-model{margin:.66em 0 .87em;min-height:1.6em}
+  .lan-entry .lan-tip{margin:.9em 0 0;padding-top:.9em}
+  .dialog.lan-room{padding:1.2em 1.66em;font-size:12.5px}.lan-invite{padding:.88em 0}.lan-cols{padding:.87em 0}.lan-row{height:2em}
+}
+@media(max-height:635px){
+  .dialog.lan-room{padding-block:.75em}
+  .lan-invite{padding-block:.65em}
+  .lan-foot{padding-top:.8em}
+  .lan-achieve{margin:.45em 0 .8em}
+  .lan-cols{padding-block:.72em}
+  .lan-room-head h2{font-size:2.7em}
+}
+@media(max-width:820px){
+  .lan-cols{gap:1.2em;grid-template-columns:1.14fr 1fr}.lan-invite{gap:.8em}.lan-map p{font-size:.84em}
+  .lan-form{gap:.65em}.lan-room .lan-cols{font-size:.96em}
+}
+@media(max-width:690px){
+  .lan-cols{grid-template-columns:1fr}.lan-invite{flex-wrap:wrap}.lan-invite input{order:3;flex-basis:100%}
+  .lan-room-head h2{font-size:2.3em}.lan-room-head .kicker{font-size:.86em}.lan-room .lan-foot{flex-wrap:wrap}
+  .lan-top .topjp,.lan-top .vline{display:none}.lan-top .place{letter-spacing:.06em;font-size:12px;gap:5px}
+}

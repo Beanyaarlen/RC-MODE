@@ -1,0 +1,172 @@
+/* Aoba career, workshops and in-world menus */
+.practice-list{margin:.15em 0 .35em;font-size:.87em}
+.practice-list strong{font-weight:700}
+.practice-car,.practice-label{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;justify-items:end;align-items:center;padding:.5em .68em;gap:.35em;width:100%;border-radius:.36em}
+.practice-car{background:#152038b0;border:1px solid var(--hair);margin-bottom:.24em;font:700 1.21em/1.25 Raj;padding-block:.35em}
+.practice-label{color:#b0c1db;font-size:.91em;margin-top:.31em}
+.practice-car b,.practice-label span:first-child{justify-self:start}
+.practice-car b{display:flex;align-items:center;gap:.53em}
+.practice-car b:before{content:"";width:.38em;height:.98em;background:var(--paint);border:1px solid #ffffff2e;transform:skew(-10deg)}
+.practice-car[aria-pressed=true]{background:#1a3850;color:var(--ice)}
+.practice-car:is(:hover,:focus-visible){border-color:var(--ice);color:white;background:#1a3850}
+.practice-list small{display:block;color:#b4c4db;line-height:1.5;margin-top:.6em}
+.dialog:has(.practice-list){padding-block:1.4em}
+.dialog:has(.practice-list) .heading{margin-bottom:.8em}
+.dialog:has(.practice-list) .menu{gap:.35em}
+.dialog:has(.practice-list) .menu .option{height:2.79em}
+@media(max-height:710px){.dialog:has(.practice-list){font-size:12px;padding-block:1.2em}.dialog:has(.practice-list) .menu .option{height:2.48em}}
+.car-list{display:grid;gap:.74em}
+.car-choice{position:relative;display:grid;grid-template-columns:1fr;width:100%;text-align:left;background:linear-gradient(111deg,#14223af5,#091022e0);border:1px solid #95b8e134;border-radius:.73em;padding:1em 1.12em 1em 1.64em;gap:.47em}
+.car-choice:before{content:"";position:absolute;top:1em;bottom:1em;width:.42em;left:.56em;background:linear-gradient(159deg,#fff7,transparent 44%,#0002),var(--paint);border:1px solid #ffffff45;border-radius:.24em;transform:skewY(-18deg)}
+.car-choice[aria-pressed=true]{background:linear-gradient(100deg,#1d344bf5,#0d2538d6);border-color:#5edffcaa;box-shadow:inset 0 0 1.84em #61d9ff10}
+.car-choice:hover{border-color:var(--ice)}
+.car-name,.car-name em,.car-data{display:flex;align-items:center;justify-content:space-between}
+.car-name b{font:italic 800 1.73em/1 Barlow;letter-spacing:.02em;text-transform:uppercase}
+.car-name em{gap:.35em;font-size:.86em;font-weight:700;font-style:normal;color:var(--ice)}
+.car-details{font-size:.9em;color:#c6d4e8;line-height:1.4}
+.car-data{font:700 1.08em/1.3 Raj;gap:.36em;white-space:nowrap;flex-wrap:wrap}
+.car-data>span+span{padding-left:1em;border-left:1px solid #d3e6ff3d}
+.car-list .sub{font-size:.85em;margin:.34em 0 .5em;color:#b9c8dc;line-height:1.6}
+@media(max-height:680px){.car-choice{padding-block:.79em;gap:.32em}.car-list{gap:.54em}.car-name b{font-size:1.55em}}
+@media(min-width:801px) and (max-aspect-ratio:3/2){.tune-panel>.tabbar{font-size:.84em}.car-data>span+span{padding-left:.55em}}
+
+.dyno{background:linear-gradient(140deg,#101d31d9,#080f1fcf);border:1px solid var(--hair);border-radius:.85em;padding:.95em 1em .9em;margin-top:.97em}
+.tune-panel .dyno-wrap .dyno{margin-top:0;padding-block:.7em}
+.tune-panel .dyno-wrap>.range{margin-top:.8em}
+.tune-panel .dyno-wrap>.sub{font-size:.84em;margin:.84em 0 .24em;color:#b1c3d7}
+.engine-tips{margin-top:1em;padding:.04em 1em;background:#0d1829d9;border-left:2px solid var(--ice);line-height:1.6;font-size:.9em;color:#b9cce1}
+@media(max-height:680px){.tune-panel .dyno-wrap .dyno-plot{height:21vh;margin-block:0 .25em}.dyno-wrap .dyno .range{margin-top:.35em}.tune-panel .dyno-wrap>.range{margin-top:.5em}}
+.dyno-label,.dyno-road,.dyno-readings{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.dyno-label span,.dyno-road{color:#a7bcd6;font-size:.84em}
+.dyno-road b{color:#f1f8ff;margin-left:.16em;font-variant-numeric:tabular-nums}
+.dyno-readings{margin:.54em 0 .26em;font:700 1em Raj;color:#e5f4ff}
+.dyno-readings b{font:italic 800 1.6em Barlow}
+.dyno .torque{color:#58e7fd}.dyno .power{color:#ff6586}
+.dyno-plot{display:block;width:100%;height:auto;margin:0 auto .64em;overflow:visible}
+.dyno-plot text{font:700 13px Raj;fill:#a0b7d0}
+.dyno-grid{stroke:#a1c1ee2b;stroke-width:1}
+.dyno-line{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.5}
+.dyno-plot circle{fill:currentColor;stroke:#0b1526;stroke-width:1.4}
+.dyno .segments{margin-top:.84em}.dyno .sub{margin:.77em 0 0}
+.tune-panel .dyno .range{margin-top:.86em}
+.tune-panel .setup>.segments button{padding-inline:.4em}
+
+.profile{gap:14px;background:linear-gradient(110deg,#0b172af2,#091327df);border:1px solid #a4bce245;border-radius:9px;height:clamp(40px,3vw,58px);padding:0 1.05em;font-size:clamp(12px,1vw,17px);font-weight:700}
+.profile span,.stage,.chip,.event-footer,.part-note,.level-head,.club-head,.club-info,.task>div:first-child,.pin-detail>div,.purchase,.tank-status>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:.65em}
+.profile span b{font:700 1.16em Raj;padding:.13em .41em;background:#4be5ff19;border-radius:4px;color:var(--ice)}
+.profile .ico,.club-info strong,.trophies .ico{color:#ffcc70}
+.profile strong,.level-head strong{font:700 1.3em Raj;letter-spacing:.03em;padding-left:.85em;border-left:1px solid #a4bce245}
+.profile:hover,.chip:is(:hover,:focus-visible,.current),.map-item:focus-visible,.stage-key:not(:disabled):hover{border-color:#84efff;background:#1e3c55;color:white}
+.chip,.stage-key{font-size:.88em;font-weight:700;border-radius:6px;background:#1a2943;border:1px solid #93b3e137;padding:.61em 1.04em;justify-content:center;white-space:nowrap;min-height:2.65em}
+.price,.done{color:#70f5dc}
+.price{color:#6df5df;background:#0b383f;border-color:#5beec344;min-width:7.45em;font-variant-numeric:tabular-nums}
+.price:disabled{opacity:.54}
+.stage{justify-content:flex-start}
+.stage-key{font:700 1em Raj;padding:.29em .56em;min-height:1.8em;min-width:1.85em}
+.stage-key[aria-pressed=true]{background:#ee2959;color:white;border-color:#fe8aab}
+.stage-key:disabled{opacity:.35}
+.tune-panel{width:min(31.6em,40vw)}
+.tune-panel>.tabbar{gap:0;justify-content:space-between;font-size:.93em;flex-shrink:0}
+.tune-panel>*{flex-shrink:0}
+.tune-panel .setup>.chip,.radio .stage,.slots .option,.save-info .stage{margin-top:1.25em}
+.part-note,.loadout>span{font-size:.86em;color:var(--soft)}
+.parts .part{display:grid;grid-template-columns:1fr auto;gap:.22em .6em;align-items:center;padding:.74em 0;border-bottom:1px solid var(--hair)}
+.part b{margin-right:auto;font-size:.94em}
+.part .stage{gap:.32em}
+.part .price,.part .done{grid-column:2;grid-row:1/3;font-size:.83em}
+.part small{font-size:.8em;line-height:1.45;color:var(--soft)}
+.part .done{text-align:right}
+.loadout{display:grid;grid-template-columns:1fr auto;gap:.35em 1em;padding:1.24em 0;border-top:1px solid var(--hair)}
+.loadout .stage{grid-row:1/3;grid-column:2}
+.tank-status{margin-top:1.5em;border-radius:.7em;background:linear-gradient(110deg,#24596750,#14274370);border:1px solid #5de6cb38;padding:1em 1.3em}
+.tank-status b{margin-right:auto}.tank-status strong,.axles h3 small,.pin-detail strong{font:700 1.35em Raj;color:#7cf6e7}
+.tank-status .ico,.level-head b,.trophies .ico,.facility .ico{color:#75f0db}
+.meter{overflow:hidden;border-radius:2px;width:100%;height:.42em;margin:.76em 0 .28em;background:#9ebbe32e}
+.meter i{display:block;height:100%;background:var(--fill);border-radius:inherit}
+.axles,.challenge-grid{display:grid;gap:2em;grid-template-columns:1fr 1fr}
+.axles h3{display:flex;justify-content:space-between;align-items:center;margin:.5em 0}
+.axles h3 small{font-size:1em}
+.purchase{font-size:.89em;border-bottom:1px solid var(--hair);padding:1.04em 0}
+.purchase small{display:block;font-size:.82em;color:var(--soft);margin-top:.29em;line-height:1.4}
+.service-panel:has(.tyre-shop){width:min(55em,95vw)}
+.tyre-shop .row{margin-top:1.5em}
+.facility{display:flex;align-items:center;gap:1.4em;padding:1.6em;background:#16314d63;border-radius:9px;margin-bottom:1.2em}
+.facility .ico{font-size:3em}.facility h3{margin:0 0 .5em}
+.facility p,.save-info p,.map-options p{color:var(--soft);font-weight:500;line-height:1.6;font-size:.9em}
+.facility p{margin:0}
+.save-info{margin-bottom:3em}.save-info p{max-width:44em}
+.level-head{margin:-.45em 0 1.2em;gap:1em}
+.level-head b{font:700 1.4em Raj}.level-head span{font:700 1.01em Raj;color:var(--soft)}
+.level-head>div{flex:1}.level-head .meter{margin:0}
+.club-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.club{position:relative;isolation:isolate;overflow:hidden;padding:1.3em 1.25em .9em;border:1px solid var(--hair);border-top:2px solid var(--accent);border-radius:8px;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 13%,#131c30),#0b1222 66%)}
+.club:before{content:"";position:absolute;right:-.6em;top:0;z-index:-1;transform:skewX(-24deg);height:10em;width:5.6em;background:linear-gradient(90deg,transparent 15%,var(--accent) 15% 27%,transparent 27% 36%,var(--accent) 36%);opacity:.055}
+.club-head,.club-info{color:var(--accent);font:700 .95em Raj;letter-spacing:.09em}.club-info strong{color:var(--soft);font-size:.98em;letter-spacing:.02em}
+.club-head .ico{font-size:1.64em}
+.club h3{font:italic 800 2.24em/1 Barlow;text-transform:uppercase;margin:.66em 0 .34em;letter-spacing:.014em}
+.club p{min-height:4.55em;line-height:1.5;margin:0;color:var(--soft);font-size:.844em}
+.club-list{margin-top:1.05em}
+.club-list button{width:100%;justify-content:flex-start;gap:.7em;border-top:1px solid var(--hair);padding:.86em 0;font-size:.835em;font-weight:650}
+.club-list .ico,.club-list button:hover{color:var(--accent)}
+.challenge-grid h3{font-size:1.1em;margin:.39em 0 .55em}
+.trophies,.map-list,.key-grid{overflow:auto;scrollbar-width:thin;scrollbar-color:#486181 transparent;overscroll-behavior:contain}
+.trophies{height:22em;padding-right:.76em}.trophies .row{font-size:.94em}.trophies .row>div:last-child{color:#ffdc91;white-space:nowrap;font:700 1.05em Raj}
+.task{padding:1.04em 0;font-size:.91em}.task span{color:var(--ice);font:700 1em Raj}
+.career-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+.career-stats>div{padding:1em 1.5em;background:#131f35;font-size:.8em;color:var(--soft)}
+.career-stats b{font:700 1.72em Raj;color:white;display:block;margin-top:.16em}
+.score-board{display:grid;grid-template-columns:1fr 1fr;gap:2em;margin-top:1.45em}
+.records{display:grid;grid-template-columns:1fr 1fr;gap:.52em}
+.records .chip{font-size:.84em}
+.board h3{margin-top:0}.board .row{min-height:2.7em;font-size:.87em}
+.board .row>div:last-child{font:700 1.23em Raj;color:var(--ice)}
+.events-panel .map-box{justify-content:space-between}
+.events-panel .routes{max-height:20em;flex:1}
+.events-panel .heading,.gps-panel .heading{margin-bottom:1em}
+.events-panel .race-item{min-height:4.72em}
+.events-panel .facts,.gps-panel .dialog-tail{margin-top:1.1em;padding-top:1.05em}
+.events-panel .row{margin-top:.5em}
+.events-panel .facts .option{width:11.1em}
+.event-footer{margin-top:1.08em;color:var(--soft);font-size:.94em}
+.event-footer .ico{color:var(--ice)}
+.locked,.warning{color:#ffd68b}
+.dialog.wide.gps-panel{width:min(67em,96vw)}
+.gps-panel .fullmap{gap:1.5em;grid-template-columns:1.66fr 1fr}
+.gps-panel .map-box{position:relative;border-color:#60759475;justify-content:space-between}
+.gps-panel .routes{cursor:crosshair;touch-action:none;padding:0;height:auto;max-height:50vh;aspect-ratio:1730/1380}
+.gps-panel .routes:active{cursor:grabbing}.routes .pin-target{cursor:pointer}
+.routes .pin-target:hover{filter:brightness(1.28)}.routes .pin-target:hover circle:last-of-type{stroke:white}
+.gps-panel .pin-target .ico{width:24px;height:24px}
+.map-tools{position:absolute;right:.85em;top:.85em;display:grid;gap:.35em}
+.map-tools .glyph{width:2.35em;height:2.35em;border-radius:6px}
+.gps-panel .map-caption{font-size:.821em;letter-spacing:.006em;color:var(--soft);padding:.94em .3em}
+.map-list{display:flex;flex-direction:column;gap:.34em;max-height:31.5vh;padding-right:.56em;flex:1}
+.travel-list{max-height:44vh}
+.map-options{min-width:0}
+.map-item{min-height:3.49em;font-size:.921em;justify-content:start;padding:.59em 1em;gap:1em;flex-shrink:0;text-align:left;border:1px solid transparent;border-radius:6px;background:#17243b93}
+.map-item>.ico{color:var(--pin)}
+.map-item>.ico:last-child{margin-left:auto;font-size:.78em;color:var(--soft)}
+.map-item small{display:block;margin-top:.22em;font-size:.813em;color:var(--soft)}
+.map-item[aria-pressed=true]{border-color:var(--pin);background:#20425a6e}
+.map-item:hover{background:#213652}
+.pin-detail{margin-top:.27em;padding-top:.8em;border-top:1px solid var(--hair)}
+.pin-detail p.sub{margin:.28em 0 .81em;font-size:.808em}
+.pin-detail b{font-size:1.02em}.pin-detail strong{font-size:1.27em;white-space:nowrap}
+.map-actions{padding:0 .38em}.map-actions .option.primary{flex:1;height:3.04em;font-size:.93em}
+.map-actions .chip{height:3.3em}.map-actions .optionfront{gap:.59em}
+.binding-panel .row .range{margin:0;width:16em}.key-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:1.7em;max-height:34vh;padding:3px .63em 3px 3px;margin-bottom:1em}
+.key-grid button{justify-content:space-between;font-size:.87em;min-height:3.32em;text-align:left;border-bottom:1px solid var(--hair);padding:0 .3em}
+.key-grid button:hover{background:#212f45}.key-grid button[aria-pressed=true]{background:#226275}
+.warning{padding:.8em 1em;font-size:.83em;background:#724b182e;border:1px solid #d6924236;border-radius:6px;margin:.9em 0}
+.radio{margin:1.2em 0 0}.radio .row{border:0}.radio .range{margin-top:.2em}
+.radio .segments button{padding-inline:.69em}
+.instructions .controls>div{min-height:2.54em}
+.city-guide .row{gap:2.4em;padding:1em 0}.city-guide .row small{line-height:1.65}.city-guide .ico{color:var(--ice)}
+.photo-top{position:absolute;top:5vh;left:5vw;display:flex;align-items:center;gap:.7em;font:700 19px Raj;letter-spacing:.19em}
+.photo-panel{position:absolute;bottom:5vh;display:flex;align-items:center;gap:1.6em;padding:1.12em 1.4em;border-radius:10px;font-size:clamp(12px,1.65vh,19px);background:#080f20e3;border:1px solid var(--hair);max-width:94vw}
+.photo-panel .range{width:13em;margin:0}.photo-panel .sub{margin:0}.photo-panel .glyph{width:2.6em;height:2.6em}
+.photo-panel .chip{font-size:.96em;background:#ee2357}
+.pause-content .menu .option{height:3.08em}
+@media(max-width:1040px){.tune-panel>.tabbar{font-size:.88em}.map-item{padding:.6em}.map-actions .chip{padding-inline:.54em}.map-actions .tail{display:none}.events-panel .facts strong{font-size:1.65em}}
+@media(max-height:720px){.gps-panel .map-list{max-height:28vh}.gps-panel .travel-list{max-height:39vh}.gps-panel .routes{max-height:47vh}.tune-panel{font-size:12px}.instructions .controls>div{min-height:2.61em}}
+@media(max-width:800px){.profile{font-size:11px;padding:.6em;gap:.45em}.profile strong,.profile span .ico{display:none}.tune-panel{width:min(90vw,370px)}.club-cards,.challenge-grid,.gps-panel .fullmap,.score-board,.axles{grid-template-columns:1fr}.club p{min-height:0}.career-stats{grid-template-columns:1fr 1fr}.segments.tabbar{gap:1.52em;flex-wrap:wrap}.segments:not(.tabbar){max-width:100%;flex-wrap:wrap}.photo-panel .sub{display:none}.photo-panel{flex-wrap:wrap}.photo-panel .range{width:10em}.map-list{max-height:25vh}.gps-panel .routes{max-height:31vh}.part .price{padding:0 .4em}.controls>div{gap:1em}.key-grid{grid-template-columns:1fr}}

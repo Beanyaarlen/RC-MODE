@@ -1,0 +1,45 @@
+YORU DRIVE 2.5   /   MAIN BARENG DI WI-FI
+
+Cukup satu PC yang menjalankan server. Semua pemain menggunakan Chrome
+atau Edge di PC dengan WebGL 2. Sambungkan ke jaringan pribadi yang sama.
+
+1. Host mengekstrak seluruh ZIP. Buka folder Yoru Wi-Fi dan klik dua
+   kali Main Bareng.cmd. Biarkan jendela server tetap terbuka.
+   Jika ada beberapa jaringan, pilih Wi-Fi yang dipakai bersama.
+2. Buka tautan "Untuk host" jika browser belum terbuka. Isi nama,
+   pilih mobil dan tekan Masuk kota. PIN terisi dari tautan.
+3. Bagikan tautan "Untuk teman" dari jendela server. Bisa juga
+   tekan Esc di game dan pilih Salin undangan. Hindari tautan 127.0.0.1
+   untuk PC lain karena alamat itu hanya berlaku pada PC sendiri.
+4. Teman membuka tautan di browser dan memilih nama berbeda.
+   Kalau PIN belum terisi, masukkan 6 angka dari jendela server.
+   Tidak perlu mengunduh game di PC teman.
+
+MULAI BERMAIN
+Semua muncul di Dermaga Aoba. WASD mengendalikan mobil. Spasi untuk rem
+tangan, E/Q untuk naik atau turun gigi dan G untuk berganti transmisi.
+Geser mobil berdekatan dalam arah yang sama untuk mencatat waktu tandem.
+
+Esc atau M membuka peta, daftar teman, dan tombol Ke dermaga.
+Pemain yang pertama masuk memilih rute. Saat semua pemain menekan Enter
+atau Siap balap, hitung mundur dimulai. Minimal dua pemain. Setelah
+balapan selesai, semua bisa keliling kota atau balap lagi.
+
+Kontrol di atas berlaku untuk setelan awal Street PC. Selama menu
+terbuka, mobilmu berhenti. Waktu dan pemain lain tetap berjalan.
+Tabrakan antarpemain dan lalu lintas kota dinonaktifkan. Progres
+dan biaya karier solo terpisah dari sesi ini.
+
+SELESAI DAN KENDALA
+Tekan Esc lalu Keluar dari room. Host menutup jendela server atau
+menekan Ctrl+C untuk mengakhiri sesi semua pemain. Setiap kali dibuka,
+server membuat PIN baru. Bagikan hanya kepada teman yang kamu percaya.
+
+Jika tertulis HANYA PC INI, periksa koneksi Wi-Fi dan jalankan ulang
+server. Jika teman tidak bisa terhubung, cek alamat, port, PIN dan
+jaringan tamu yang dapat memisahkan perangkat. Gunakan jaringan pribadi
+tepercaya. Jangan matikan firewall atau teruskan port ke internet.
+
+PC host menggunakan Node.js versi 20 atau lebih baru. Jika belum ada,
+pilih versi LTS terbaru dari https://nodejs.org/ untuk PC host saja.
+Bila hanya ingin bermain solo, buka index.html lalu pilih Jelajah kota.
