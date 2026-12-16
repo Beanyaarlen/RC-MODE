@@ -1,0 +1,50 @@
+{
+  "name": "yoru-drive",
+  "version": "2.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:wifi": "node build.mjs --wifi",
+    "package:wifi": "node build.mjs --wifi && node package-wifi.mjs",
+    "wifi": "node \"Yoru Wi-Fi/host.cjs\"",
+    "test:wifi": "node --test tests/lan*.test.mjs && node build.mjs --wifi --test && node tests/lan-browser.mjs",
+    "test:wifi:release": "npm run package:wifi && node tests/lan-release.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "corners": "node tests/corners.mjs",
+    "drift": "node tests/drift.mjs",
+    "lesson": "node build.mjs --test && node tests/compare.mjs --lesson && node tests/check-preview.mjs --lesson",
+    "compare:drift": "node build.mjs --test && node tests/compare.mjs --drift && node tests/check-preview.mjs --drift",
+    "compare": "node build.mjs --test && node tests/compare.mjs && node tests/check-preview.mjs --steering",
+    "smoke": "node tests/browser.mjs",
+    "test:street": "node build.mjs --test && node tests/street-browser.mjs",
+    "test:cadence": "node build.mjs --test && node tests/cadence.mjs",
+    "test:grip": "node build.mjs --test && node tests/grip-browser.mjs",
+    "preview:sharp": "node build.mjs --test && node tests/sharp-preview.mjs && node tests/check-preview.mjs --sharp",
+    "preview:haru": "node build.mjs --test && node tests/haru-preview.mjs && node tests/check-preview.mjs --haru",
+    "preview:grip": "node build.mjs --test && node tests/grip-preview.mjs && node tests/check-preview.mjs --grip",
+    "test:cars": "node build.mjs --test && node tests/editions-browser.mjs",
+    "test:dynamics": "node build.mjs --test && node tests/dynamics-browser.mjs",
+    "test:chassis": "node build.mjs --test && node tests/a-chassis-browser.mjs",
+    "test:hand": "node build.mjs --test && node tests/hand-browser.mjs",
+    "preview:hand": "node build.mjs --test && node tests/hand-preview.mjs && node tests/check-preview.mjs --hand",
+    "test:layout": "node build.mjs --test && node tests/layout.mjs",
+    "test:release": "node build.mjs && node tests/show.mjs",
+    "preview:street": "node build.mjs --test && node tests/street-preview.mjs && node tests/check-preview.mjs --street",
+    "preview": "node build.mjs --test && node tests/preview.mjs && node tests/check-preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.2.5",
+    "@fontsource/barlow-condensed": "5.2.5",
+    "@fontsource/noto-sans-jp": "5.2.5",
+    "@fontsource/rajdhani": "5.2.5",
+    "three": "0.175.0",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2",
+    "playwright-core": "1.55.0",
+    "polygon-clipping": "0.15.7"
+  }
+}
