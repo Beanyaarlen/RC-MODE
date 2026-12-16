@@ -1,0 +1,192 @@
+// Browser-level integration. The frozen test build advances only when tick()
+// is called. Player input still goes through the actual DOM and keyboard.
+import {chromium} from 'playwright-core';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {readFileSync,mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {destinations,locations} from '../src/city.js';
+
+mkdirSync('qa',{recursive:true});
+const channel=process.env.BROWSER||'chrome';
+const b=await chromium.launch({channel,headless:true,args:['--disable-renderer-backgrounding','--disable-background-timer-throttling']});
+const errors=[],net=[];
+try{
+  const ctx=await b.newContext({offline:true,acceptDownloads:true,viewport:{width:1366,height:768}});
+  const p=await ctx.newPage();
+  p.setDefaultTimeout(12000);
+  p.on('pageerror',e=>{console.log('DOM error',e.stack);errors.push(e.message)});
+  p.on('console',e=>{if(e.type()==='error'){errors.push(e.text());console.log('console',e.text().slice(0,320))}});
+  p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url())});
+  const ev=(fn,x)=>p.evaluate(fn,x);
+  const wait=()=>p.waitForFunction(()=>window.ready,undefined,{timeout:65000});
+  const key=k=>p.keyboard.press(k),down=k=>p.keyboard.down(k),up=k=>p.keyboard.up(k);
+  const button=id=>p.locator('button[data-action="'+id+'"]').first();
+  const click=id=>button(id).click();
+  const page=async expected=>assert.equal(await ev(()=>game.page),expected);
+  const shot=async name=>{await p.waitForTimeout(290);await p.screenshot({path:'qa/street-'+name+'.jpg',quality:91})};
+  const home=async()=>{await key('Escape');await page('pause');await click('home');await page('home')};
+  const tick=async(time,draw=false)=>ev(([time,draw])=>{
+    for(let i=0;i<Math.round(time*60)&&game.page==='play';i++)game.tick(1/60);
+    if(draw)game.renderScene(.016,true);
+  },[time,draw]);
+  const snapshot=()=>ev(()=>({
+    page:game.page,gear:game.car.gear,state:game.car.state,input:game.input(),player:game.player,opts:game.settings,
+    car:{kmh:game.car.kmh,steer:game.car.steer,clutch:game.car.clutch,nitro:game.car.nitroFlow,horn:game.car.horn},
+    route:game.run.city.active?.id,job:game.run.city.job?.place.id,where:game.run.city.near?.id,
+    flag:game.run.ended,elapsed:game.run.elapsed,lap:game.run.lap,hold:game.run.hold
+  }));
+  const park=async d=>{
+    await ev(pos=>{game.start('free',pos)},[d.pos[0],d.pos[1],d.pos[2]||0]);
+    await tick(.2);
+  };
+  await p.goto(pathToFileURL(resolve('qa/test.html')).href+'#freeze',{timeout:75000});await wait();
+  await ev(()=>{game.settings.quality='low';game.settings.reduced=true;game.apply()});
+  await click('start:free');await tick(.2,true);
+  let o=await snapshot();
+  assert.equal(o.opts.layout,'street');assert.equal(o.opts.bindings.up,'ShiftRight');
+  // A 50 ms tap fits inside one slow frame. Replay the real DOM listeners
+  // and their timestamps without running the render loop in between.
+  const taps=await ev(()=>{
+    const g=game, t0=g.run.elapsed;
+    g.frozen=false;g.inputTime=200;
+    const fire=(type,code,timeStamp)=>{
+      const e=new KeyboardEvent(type,{code,bubbles:true,cancelable:true});
+      Object.defineProperty(e,'timeStamp',{value:timeStamp});
+      window.dispatchEvent(e);
+    };
+    fire('keydown','Space',215);fire('keydown','KeyA',235);
+    fire('keyup','Space',265);const hand=g.car.hand;
+    fire('keydown','KeyD',270);const left=g.car.steering;
+    fire('keyup','KeyA',285);fire('keyup','KeyD',325);
+    const right=g.car.steering;
+    g.advanceTo(320);g.advanceTo(350);
+    g.frozen=true;
+    return {hand,left,right,elapsed:g.run.elapsed-t0,held:g.keys.size};
+  });
+  assert.ok(taps.hand>.71&&taps.hand<.78);assert.ok(taps.left<-.18&&taps.right>.18);
+  assert.ok(Math.abs(taps.elapsed-.15)<1e-8);assert.equal(taps.held,0);
+  console.log('Sub-frame handbrake tap and overlapping countersteer OK',taps);
+  await down('w');await tick(3);await key('ShiftRight');await tick(.75);
+  o=await snapshot();assert.equal(o.gear,2);assert.ok(o.car.kmh>53);assert.equal(o.state.nitro,6);
+  await down('ShiftLeft');await tick(.85,true);o=await snapshot();
+  assert.ok(o.state.nitro<6&&o.car.nitro>0&&o.gear===2);assert.ok(o.state.fuel<44);
+  await up('ShiftLeft');await up('w');await key('r');await tick(.45);
+  await key('Numpad3');await tick(.31);assert.equal((await snapshot()).gear,3);
+  await key('ControlRight');await tick(.31);assert.equal((await snapshot()).gear,2);
+  await key('Numpad0');await tick(.31);assert.equal((await snapshot()).gear,0);
+  await key('NumpadDecimal');await tick(.31);assert.equal((await snapshot()).gear,-1);
+  await key('Numpad1');await tick(.31);assert.equal((await snapshot()).gear,1);
+  await down('ControlLeft');await tick(.2);assert.ok((await snapshot()).car.clutch>.9);await up('ControlLeft');
+  await tick(.32);await down('z');await down('w');await tick(.14);
+  assert.equal((await snapshot()).input.clutch,1);await up('w');await up('z');
+  await key('t');await key('l');await key('j');await down('h');await tick(.3,true);
+  o=await snapshot();assert.equal(o.opts.tc,'off');assert.ok(o.opts.hazards&&o.car.horn&&!o.opts.lamp);
+  assert.equal(await ev(()=>game.view.floor.u.lightLevel.value),0);await up('h');await key('l');await key('j');
+  await key('o');assert.ok(await p.locator('#dash').isHidden());await key('o');assert.ok(await p.locator('#dash').isVisible());
+  await key('y');await tick(.4,true);await shot('telemetry');await key('y');
+  await key('b');await tick(.28);assert.equal(await ev(()=>game.audio.radio.station),1);
+  await key('b');await tick(.12);assert.equal(await ev(()=>game.audio.radio.station),2);
+  await key('b');await tick(.1);assert.equal(await ev(()=>game.audio.radio.station),0);
+  await key('F1');await page('help');await click('pick:helpTab:city');await shot('guide');await key('Escape');
+  console.log('Street PC key locations, physical shifts, keypad, horn, lights, radio and HUD OK');
+  await key('m');await page('map');
+  await click('pick:mapTab:jobs');await click('pin:job2');
+  assert.ok((await p.locator('svg.city-map g.pin-target').count())>=6);await shot('jobs');
+  await key('x');await page('play');assert.equal((await snapshot()).route,'job2');
+  await key('m');await click('zoom:1.4');
+  const svg=p.locator('.city-map'),box=await svg.boundingBox();
+  assert.ok(await ev(()=>game.mapCamera.z>1));
+  const sx=box.x+.35*box.width,sy=box.y+.32*box.height;
+  await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+42,sy+11,{steps:4});await p.mouse.up();
+  assert.ok(await ev(()=>game.mapCamera.x!==19));
+  await click('centerMap');await p.mouse.click(box.x+.62*box.width,box.y+.32*box.height);
+  assert.equal(await ev(()=>game.pin),'pin');await key('x');await tick(.3,true);
+  assert.equal((await snapshot()).route,'pin');
+  await key('p');await page('photo');const elapsed=(await snapshot()).elapsed;
+  await p.mouse.move(960,300);await p.mouse.down();await p.mouse.move(839,322);await p.mouse.up();
+  await p.mouse.wheel(0,-145);await p.waitForTimeout(220);
+  assert.ok(await ev(()=>game.view.photo.h>1.69&&game.view.photo.d<7.6));
+  await shot('photo');
+  const [png]=await Promise.all([p.waitForEvent('download'),click('savePhoto')]);
+  const pixels=readFileSync(await png.path());assert.equal(pixels.readUInt32BE(0),0x89504e47);
+  assert.ok(pixels.length>60000);assert.equal((await snapshot()).elapsed,elapsed);
+  await key('p');await page('play');
+  console.log('Map pin, pan, zoom, GPS and photo export OK',pixels.length);
+  await park(locations.fuel0);await key('Enter');await page('service');
+  await click('pay:fuel:race');await click('pay:nitro:');await click('pick:serviceTab:tires');
+  await click('pay:rear:slide');await click('toggle:replaceTires');
+  await shot('pit');o=await snapshot();
+  assert.equal(o.state.rearTire,'slide');assert.equal(o.state.blend,'race');assert.equal(o.state.nitro,6);
+  assert.ok(o.player.credits<2600&&o.player.credits>2000);assert.ok(o.opts.replaceTires);
+  await key('Escape');await page('play');
+  await park(locations.home);await key('Enter');await page('garage');
+  const pos=await ev(()=>[game.car.x,game.car.y]);
+  await click('pick:garageTab:parts');await click('pay:buy:ecu');assert.ok(await ev(()=>game.car.spec.torque>1));
+  await click('fit:ecu:0');assert.equal(await ev(()=>game.car.spec.torque),1);
+  await click('fit:ecu:1');await click('pick:garageTab:setup');
+  await p.locator('#input-rearPsi').focus();await key('ArrowRight');
+  await click('pick:tuneTab:suspension');await p.locator('#input-height').focus();await key('ArrowLeft');
+  await click('pick:tuneTab:ratios');await p.locator('#input-gear2').focus();await key('ArrowRight');
+  await click('pick:garageTab:slots');await click('slot:store:1');
+  await click('pick:garageTab:setup');await click('stock');
+  await click('pick:garageTab:slots');await click('slot:use:1');
+  assert.ok(await ev(()=>game.car.spec.ratios[3]>2.09&&game.settings.setup.rearPsi===33&&game.settings.setup.height===-5));
+  await key('Escape');await page('play');assert.deepEqual(await ev(()=>[game.car.x,game.car.y]),pos);
+  console.log('Working garage, service, tyre types, ECU, springs and ratio slots OK');
+  await key('m');await click('pick:mapTab:travel');await key('m');
+  await park(locations.job4);await key('Enter');o=await snapshot();
+  assert.equal(o.job,'job4');assert.equal(o.state.blend,'normal');assert.equal(o.player.state.blend,'race');
+  await key('m');await page('map');assert.ok((await p.locator('.map-options').innerText()).includes('Kita East'));
+  assert.equal(await p.locator('button[data-action^="warp:"]').count(),0);
+  await click('cancelJob');await key('Escape');o=await snapshot();
+  assert.equal(o.job,undefined);assert.equal(o.state.blend,'race');
+  await park(locations.job0);await key('Enter');assert.equal((await snapshot()).job,'job0');
+  await tick(1,true);await shot('courier');
+  await ev(()=>{const s=game.run;s.car.reset(...s.city.job.place.end,0)});await tick(.25);
+  assert.equal((await snapshot()).player.delivery,1);
+  await park(locations.stamp0);assert.equal((await snapshot()).player.stamps.stamp0,1);
+  await home();await click('settings');await click('pick:settingsTab:keys');
+  await click('binding:gas');await key('s');await click('back');await click('start:free');
+  await down('s');o=await snapshot();assert.equal(o.input.gas,1);assert.equal(o.input.brake,0);await up('s');
+  await home();await click('settings');await click('pick:layout:yoru');
+  await click('back');await click('start:free');await key('h');await page('help');await key('Escape');
+  await home();await click('settings');await click('pick:layout:street');await click('back');
+  await click('career');await click('pick:careerTab:data');
+  const [json]=await Promise.all([p.waitForEvent('download'),click('download')]);
+  const file=await json.path(),saved=JSON.parse(readFileSync(file,'utf8'));
+  assert.equal(saved.player.delivery,1);assert.equal(saved.player.state.rearTire,'slide');
+  await ev(()=>game.player.credits=10);
+  const [chooser]=await Promise.all([p.waitForEvent('filechooser'),click('load')]);
+  await chooser.setFiles({name:'profil.json',mimeType:'application/json',buffer:readFileSync(file)});
+  await click('loadConfirm:yes');await page('home');o=await snapshot();
+  assert.equal(o.player.credits,saved.player.credits);
+  await click('start:free');
+  await ev(()=>game.run.emit({type:'bank',duration:1,points:770}));
+  assert.ok((await snapshot()).player.credits>=saved.player.credits+35);
+  await p.reload();await wait();o=await snapshot();
+  assert.equal(o.opts.setup.rearPsi,33);assert.equal(o.player.fitted.ecu,1);
+  assert.equal(o.state.rearTire,'slide');assert.equal(o.player.delivery,1);
+  console.log('Parcel, loaner, collection, key swap, classic layout, profile export/import and persistence OK');
+  await click('races');await click('pick:raceTab:club');await click('select:circuit');
+  assert.ok(await button('start:circuit').isDisabled());await click('select:drag');
+  await click('pick:difficulty:relaxed');await click('start:drag');await tick(3.01);
+  await ev(()=>{game.settings.transmission='auto';game.apply()});
+  await down('w');await down('ShiftLeft');await tick(5,true);await shot('drag');await tick(11);
+  await up('ShiftLeft');await up('w');await page('finish');await shot('payout');
+  assert.equal((await snapshot()).player.wins.drag,1);
+  await click('races');await click('select:circuit');assert.ok(await button('start:circuit').isEnabled());
+  await click('start:circuit');await tick(5,true);await shot('circuit');await home();
+  await click('races');await click('pick:raceTab:skill');await click('select:tandem');await click('start:tandem');
+  await tick(8,true);await shot('tandem');assert.ok(await ev(()=>game.run.lead.car.kmh>40));
+  await home();await click('races');await click('select:zones');await click('start:zones');await tick(3.1,true);
+  assert.ok(await ev(()=>game.run.checkpoint&&game.run.clock>70));await shot('zones');
+  await key('m');await page('map');assert.equal(await button('warp:dock').count(),0);
+  await key('m');await tick(76);await page('finish');
+  console.log('Prizes, locks and unlocks, rivals, tandem and clipping zones OK');
+  assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
+  console.log('All Street PC offline browser scenarios passed on',channel,b.version());
+}catch(e){
+  try{await b.contexts()[0].pages()[0].screenshot({path:'qa/street-fail.jpg',quality:90})}catch{}
+  throw e;
+}finally{await b.close()}
